@@ -1,22 +1,12 @@
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
-  },
-  plugins: [
-    react(),
-    mode === 'development' &&
-    componentTagger(),
-  ].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
-}));
+// VITE_DEMO=1 builds the browser-only demo: no server, data kept in the visitor's browser.
+const demo = process.env.VITE_DEMO === "1";
+export default defineConfig({
+  plugins: [react()],
+  base: demo ? "./" : "/",
+  define: { __DEMO__: JSON.stringify(demo) },
+  build: { outDir: demo ? "dist-site/demo" : "dist", chunkSizeWarningLimit: 1500 },
+  server: { port: 5173, proxy: { "/api": "http://127.0.0.1:4310" } },
+});

@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    container_name: qp-generator
+    restart: unless-stopped
+    ports:
+      # Only this computer can open the app. To share it, see docs/hosting.md.
+      - "${QP_BIND:-127.0.0.1}:4310:4310"
+    environment:
+      # Safe because of the 127.0.0.1 above. Set QP_LOCAL_ONLY=0 when you change QP_BIND.
+      QP_LOCAL_ONLY: "${QP_LOCAL_ONLY:-1}"
+      APP_PASSWORD: "${APP_PASSWORD:-}"
+      QP_PUBLIC_URL: "${QP_PUBLIC_URL:-}"
+    extra_hosts:
+      # Lets the app reach Ollama on this computer at http://host.docker.internal:11434/v1
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - qp-data:/data
+volumes:
+  qp-data:
