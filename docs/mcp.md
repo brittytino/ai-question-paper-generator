@@ -13,7 +13,7 @@ Settings > Developer > Edit Config, add the text from the app, and restart Claud
   "mcpServers": {
     "qp-generator": {
       "command": "node",
-      "args": ["/full/path/to/AI-Powered-QP-Generator/dist-server/stdio.js"]
+      "args": ["/full/path/to/ai-question-paper-generator/dist-server/stdio.js"]
     }
   }
 }
@@ -24,7 +24,7 @@ Start QP Generator at least once first, because the first start builds this file
 ## Claude Code
 
 ```bash
-claude mcp add qp-generator -- node /full/path/to/AI-Powered-QP-Generator/dist-server/stdio.js
+claude mcp add qp-generator -- node /full/path/to/ai-question-paper-generator/dist-server/stdio.js
 ```
 
 ## ChatGPT and other apps that connect by address
